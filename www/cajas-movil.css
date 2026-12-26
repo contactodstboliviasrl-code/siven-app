@@ -1,0 +1,42 @@
+/* Estilos exclusivos del módulo CAJAS. Conserva estilos.css sin cambios. */
+#cajasMovil [hidden], #cajasMovil[hidden] { display: none !important; }
+#cajasMovil { color: #13263d; }
+#cajasMovil h2 { margin: 1rem 0 .7rem; font-size: 1.14rem; }
+#cajasMovil .panel { margin-bottom: 1rem; }
+#cajasMovil .cj-acciones { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; }
+#cajasMovil .cj-acciones button { width: 100%; margin: .3rem 0; }
+#cajasMovil .cj-lista, #cajasMovil .cj-metricas { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem; }
+#cajasMovil .cj-lista button { text-align: left; background: #edf3fa; color: #024092; border: 1px solid #cbd9e8; border-radius: 12px; width:100%; padding: .8rem .55rem; margin:0; display: flex; flex-direction: column; gap: .28rem; min-height: 70px; box-shadow:none; }
+#cajasMovil .cj-lista button[aria-pressed="true"] { background: #024092; color: #fff; border-color: #024092; }
+#cajasMovil .cj-lista small { font-size: .75rem; font-weight: 500; color: inherit; }
+#cajasMovil .cj-cabecera { display:flex; align-items:center; justify-content:space-between; gap: .5rem; }
+#cajasMovil .cj-cabecera h2 { margin:0; color:#13263d; }
+#cajasMovil .cj-estado { padding:.3rem .5rem; border-radius:6px; font-size:.73rem; font-weight:700; color:#075b42; background:#e3f6ee; }
+#cajasMovil .cj-estado.cj-libre { color:#024092; background:#e5edf8; }
+#cajasMovil .cj-estado.cj-ajena { color:#8c4d12; background:#fff0dc; }
+#cajasMovil .cj-muted { color:#51647a; font-size: .85rem; margin:.6rem 0 1rem; }
+#cajasMovil .cj-efectivo { border-radius:12px; padding: 1rem; color:#fff; background:#024092; display:flex; flex-direction:column; gap:.35rem; }
+#cajasMovil .cj-efectivo span { font-size:.83rem; color:#e1efff; }
+#cajasMovil .cj-efectivo strong { font-size:1.7rem; color:#fff; overflow-wrap:anywhere; }
+#cajasMovil .cj-metricas { margin:.7rem 0 1rem; }
+#cajasMovil .cj-metricas > div { background:#edf3fa; border-radius:10px; padding:.75rem .6rem; display:flex; flex-direction:column; gap:.3rem; min-width:0; }
+#cajasMovil .cj-metricas span { font-size:.75rem; color:#51647a; }
+#cajasMovil .cj-metricas strong { font-size:1rem; color:#024092; overflow-wrap:anywhere; }
+#cajasMovil .cj-aviso { margin:.65rem 0; line-height:1.4; font-size:.87rem; color:#435b75; }
+#cajasMovil .cj-aviso:empty { display:none; }
+#cajasMovil .cj-aviso[data-tipo="ok"] { color:#087044; }
+#cajasMovil .cj-aviso[data-tipo="error"] { color:#a12b28; }
+#cajasMovil .cj-pendiente { background:#fff6e7; color:#694212; padding:.75rem; border:1px solid #edce9c; border-radius:10px; }
+#cajasMovil .cj-pendiente p { font-size:.85rem; overflow-wrap:anywhere; }
+#cajasMovil .cj-arqueo { background:#102840; color:#fff; padding:1rem; border-radius:12px; margin-top:1rem; }
+#cajasMovil .cj-arqueo h3 { margin:0 0 .6rem; color:#fff; }
+#cajasMovil .cj-arqueo p, #cajasMovil .cj-arqueo label { color:#e2edf9; font-size:.85rem; }
+#cajasMovil .cj-arqueo input { background:#fff; color:#13263d; }
+#cajasMovil .cj-diferencia { display:flex; justify-content:space-between; gap:.5rem; padding:.8rem; margin:.75rem 0; border-radius:8px; background:#091f36; color:#fff; }
+#cajasMovil .cj-diferencia strong { color:#b1e6ca; }
+#cajasMovil .cj-diferencia[data-tipo="error"] strong { color:#ffb6b3; }
+#cajasMovil #listaHistorialCajas details { padding:.75rem 0; border-bottom:1px solid #d9e4ee; }
+#cajasMovil #listaHistorialCajas summary { color:#024092; cursor:pointer; font-weight:700; font-size:.9rem; }
+#cajasMovil #listaHistorialCajas p { color:#40576e; font-size:.85rem; margin:.45rem 0; }
+#cajasMovil #listaHistorialCajas dl { display:grid; grid-template-columns:1fr auto; gap:.35rem .7rem; margin:.6rem 0; font-size:.83rem; }
+#cajasMovil #listaHistorialCajas dd { margin:0; font-weight:700; text-align:right; color:#024092; }

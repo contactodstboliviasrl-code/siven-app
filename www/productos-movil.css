@@ -1,0 +1,39 @@
+/* Módulo de productos. Sin cambios globales a ventas, cajas ni reportes. */
+#productosMovil[hidden],#productosMovil [hidden]{display:none!important}
+#productosMovil{color:#13263d}
+#productosMovil .panel{margin-bottom:1rem}
+#productosMovil .marca{display:block;margin-top:.8rem}
+#productosMovil h2{margin:0 0 .85rem;font-size:1.15rem;overflow-wrap:anywhere}
+#productosMovil input,#productosMovil select{min-width:0;box-sizing:border-box;width:100%}
+#productosMovil .pd-acciones,#productosMovil .pd-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.7rem 0}
+#productosMovil .pd-acciones button{width:100%;margin:0;padding:.7rem .35rem;min-height:48px;font-size:.82rem;line-height:1.3;white-space:normal}
+#productosMovil .pd-dos label{font-size:.82rem;min-width:0}
+#productosMovil .pd-nota,#productosMovil .pd-aviso{color:#52647a;font-size:.82rem;line-height:1.4;overflow-wrap:anywhere}
+#productosMovil .pd-aviso:empty{display:none}
+#productosMovil .pd-aviso[data-tipo=error]{color:#a12b28}
+#productosMovil .pd-aviso[data-tipo=ok]{color:#087044}
+#productosMovil .pd-foto{display:grid;gap:.5rem;background:#edf3fa;padding:.75rem;border-radius:12px}
+#productosMovil .pd-foto img{width:100%;max-height:180px;object-fit:contain;background:white;border-radius:8px}
+#productosMovil #sinFotoProducto{padding:1rem;text-align:center;color:#51647a;font-size:.85rem}
+#productosMovil .pd-foto input{font-size:.8rem;padding:.5rem .2rem}
+#productosMovil .pd-precio,#productosMovil .pd-margen{padding:.8rem;background:#10263d;color:#fff;border-radius:10px;font-size:.87rem;line-height:1.5;overflow-wrap:anywhere}
+#productosMovil .pd-margen{margin:.65rem 0}
+#productosMovil .pd-fila{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;width:100%;padding:.75rem .55rem;margin:0;border-radius:0;border:0;border-bottom:1px solid #dce5ef;box-shadow:none;background:#fff;color:#13263d;gap:.5rem;font-size:.88rem}
+#productosMovil .pd-fila>div{min-width:0;display:flex;flex-direction:column;gap:.25rem;overflow-wrap:anywhere}
+#productosMovil .pd-fila>div:last-child{text-align:right;color:#024092}
+#productosMovil .pd-fila small,#productosMovil .pd-historial small{color:#536477;font-size:.75rem}
+#productosMovil .pd-fila strong{white-space:normal}
+#productosMovil .pd-datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+#productosMovil .pd-datos>div{display:flex;flex-direction:column;gap:.35rem;background:#edf3fa;border-radius:10px;padding:.7rem;overflow-wrap:anywhere}
+#productosMovil .pd-datos small{font-size:.76rem;color:#51647a}
+#productosMovil .pd-datos strong{color:#024092}
+#productosMovil .pd-historial{padding:.85rem 0;margin:.65rem 0;border-top:1px solid #dce5ef;border-bottom:1px solid #dce5ef}
+#productosMovil .pd-historial summary{color:#024092;font-weight:bold;cursor:pointer}
+#productosMovil .pd-evento{padding:.65rem 0;border-bottom:1px solid #dce5ef;display:flex;flex-direction:column;gap:.35rem;overflow-wrap:anywhere;font-size:.85rem}
+#productosMovil .pd-pendiente{border:1px solid #dba54d;background:#fff8eb}
+#productosMovil #formIngresoProducto{background:#10263d;color:white;border-radius:12px;padding:1rem;margin:.8rem 0}
+#productosMovil #formIngresoProducto label,#productosMovil #formIngresoProducto h3,#productosMovil #formIngresoProducto p{color:white}
+#productosMovil #formIngresoProducto input{background:white;color:#13263d}
+#productosMovil #camaraProductos{width:100%;max-height:240px;background:#10263d;border-radius:10px;object-fit:cover}
+#productosMovil #masProductos,#productosMovil #cerrarFichaProducto,#productosMovil #reintentarProducto{width:100%;margin-top:.6rem}
+#menuPrincipal .menu-modulos #abrirReportes{grid-column:1/-1}

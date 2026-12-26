@@ -1,0 +1,10 @@
+
+{
+  "appId": "com.dstbolivia.siven",
+  "appName": "SIVEN® Móvil",
+  "webDir": "www",
+  "server": {
+    "url": "https://siven.darckem.dev/movil/",
+    "cleartext": false
+  }
+}

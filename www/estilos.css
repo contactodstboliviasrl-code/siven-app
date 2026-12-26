@@ -1,0 +1,568 @@
+:root{font:16px system-ui,sans-serif;color:#152a48;background:#edf4ff;line-height:1.45}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header{background:#024092;color:white;display:flex;justify-content:space-between;align-items:center;padding:16px max(16px,calc((100% - 680px)/2));gap:10px}header strong,header small{display:block}header strong{font-size:1.2rem}header small,.marca{font-size:.72rem;letter-spacing:.11em;font-weight:750}.marca{color:#024092}main{max-width:712px;margin:auto;padding:16px}.panel{background:white;padding:20px;border-radius:18px;border:1px solid #dce7f8}h1{margin:.35em 0;font-size:clamp(1.45rem,6vw,2rem)}p{margin:.5em 0 1em}label{display:block;font-weight:650;margin:12px 0}input:not([type=checkbox]),select{display:block;width:100%;font:inherit;min-height:46px;border:1px solid #8aa0bc;border-radius:9px;background:#fff;padding:8px 10px;margin-top:5px;color:inherit}button{font:inherit;font-weight:700;min-height:44px;border-radius:9px;border:1px solid transparent;padding:8px 13px;background:#024092;color:#fff;cursor:pointer}button:disabled,select:disabled{opacity:.65}header button,.secundario{background:#e6effe;color:#024092}form button{width:100%;margin:4px 0 12px}.filtros{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.filtros input{width:18px;height:18px;vertical-align:middle}ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;gap:12px;background:white;border:1px solid #dce7f8;border-radius:14px;padding:13px;margin:8px 0;overflow-wrap:anywhere}li small,li strong{display:block}.saldo{text-align:right;min-width:76px}.bajo{color:#9e411a}#aviso{color:#8a251c}#resumen{margin:12px 0;color:#415878}
+
+/* LECTOR DE CODIGOS DE BARRAS */
+
+#escanear {
+  width: 100%;
+  margin: 12px 0;
+  background: #024092;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-weight: 600;
+}
+
+#lector {
+  background: #10243a;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+
+#lector[hidden] {
+  display: none;
+}
+
+#camara {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #000000;
+}
+
+#cancelarEscaneo {
+  width: 100%;
+  margin-top: 10px;
+  background: #ffffff;
+  color: #024092;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+
+/* ICONO ESCANER SIVEN */
+#escanear::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3H4a1 1 0 0 0-1 1v3M17 3h3a1 1 0 0 1 1 1v3M3 17v3a1 1 0 0 0 1 1h3M21 17v3a1 1 0 0 1-1 1h-3M7 7v10M10 6v12M14 6v12M17 7v10'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* LOGOTIPO OFICIAL SIVEN MOVIL */
+
+.logo-inicio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0 24px;
+}
+
+.logo-siven {
+    display: block;
+    width: 220px;
+    max-width: 85%;
+    height: auto;
+    object-fit: contain;
+}
+/* MENU PRINCIPAL SIVEN MOVIL */
+
+#menuPrincipal {
+    text-align: center;
+}
+
+#menuPrincipal .logo-siven {
+    width: 150px;
+}
+
+.menu-modulos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.modulo-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 135px;
+    padding: 15px 8px;
+    background: #024092;
+    color: #ffffff;
+    border: 1px solid #024092;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.modulo-menu span {
+    font-size: 32px;
+}
+
+.modulo-menu strong {
+    font-size: 14px;
+}
+
+.modulo-menu small {
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.modulo-menu:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.modulo-menu:disabled {
+    background: #e8eff9;
+    color: #024092;
+    border-color: #cbd9ed;
+    opacity: 0.85;
+    cursor: not-allowed;
+}
+
+.pie-menu {
+    margin-top: 25px;
+    font-size: 11px;
+    color: #64748b;
+    text-align: center;
+}
+
+/* INICIO DISEÑO MODULO DE VENTAS */
+
+#ventas .panel {
+    margin-bottom: 15px;
+}
+
+#volverMenuVentas {
+    margin-bottom: 15px;
+}
+
+#escanearVentas {
+    width: 100%;
+    margin-top: 10px;
+    background: #024092;
+    color: #ffffff;
+    min-height: 48px;
+}
+
+#resultadosVentas {
+    margin-top: 15px;
+}
+
+.carrito-ventas h2 {
+    color: #102440;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+#carritoVentas {
+    min-height: 60px;
+    padding: 12px;
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+#carritoVentas p {
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+}
+
+.total-ventas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding: 18px 12px;
+    background: #e8eff9;
+    border-radius: 10px;
+    color: #024092;
+}
+
+#totalVentas {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.carrito-ventas h3 {
+    font-size: 15px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+.metodos-pago {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.metodos-pago button {
+    min-height: 55px;
+    border: 1px solid #cbd9ed;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.metodos-pago button.seleccionado {
+    background: #024092;
+    color: #ffffff;
+    border-color: #024092;
+}
+
+#confirmarVenta {
+    width: 100%;
+    min-height: 52px;
+    background: #024092;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+#ventas button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* FIN DISEÑO MODULO DE VENTAS */
+
+/* RESULTADOS DE BUSQUEDA DE VENTAS */
+
+#resultadosVentas {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #52647a;
+}
+
+.producto-venta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #d5e2f2;
+    border-radius: 12px;
+}
+
+.producto-venta strong {
+    color: #024092;
+    font-size: 15px;
+}
+
+.producto-venta small {
+    color: #52647a;
+    font-size: 12px;
+}
+
+.producto-venta strong:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+}
+
+.producto-venta small:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.producto-venta small:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+}
+
+/* BOTON AGREGAR PRODUCTO AL CARRITO */
+
+.agregar-producto-venta {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    background: #024092;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.agregar-producto-venta:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* CONTROLES DE CANTIDAD DEL CARRITO DE VENTAS */
+
+.controles-carrito {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin-top: 10px;
+    margin-bottom: 8px;
+}
+
+.boton-cantidad {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    margin: 0;
+    background: #024092;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.boton-cantidad:active {
+    background: #032d66;
+}
+
+.boton-cantidad:disabled {
+    background: #dce6f3;
+    color: #8195af;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.cantidad-carrito {
+    min-width: 30px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: #024092;
+}
+
+.boton-eliminar-carrito {
+    width: auto;
+    min-height: 40px;
+    margin: 0 0 0 auto;
+    padding: 8px 12px;
+    background: #fce8e8;
+    color: #b42318;
+    border: 1px solid #f2caca;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.boton-eliminar-carrito:active {
+    background: #f5cccc;
+}
+
+/* SELECTOR DE CAJAS PARA VENTAS */
+
+#cajaVentas {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.estado-caja-ventas {
+    padding: 12px;
+    margin: 10px 0 16px;
+    border-radius: 8px;
+    background: #eef4fb;
+    border: 1px solid #d5e2f1;
+    color: #024092;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.estado-caja-ventas.abierta {
+    background: #eaf7ee;
+    border-color: #b9dfc3;
+    color: #16753b;
+}
+
+.estado-caja-ventas.cerrada {
+    background: #fff0f0;
+    border-color: #efc2c2;
+    color: #b42318;
+}
+
+/* FORMULARIO DE PAGO EN EFECTIVO */
+
+.panel-pago-efectivo[hidden] {
+    display: none !important;
+}
+
+.panel-pago-efectivo {
+    margin: 16px 0;
+    padding: 16px;
+    background: #f0f5fb;
+    border: 1px solid #cbd9eb;
+    border-radius: 12px;
+}
+
+.panel-pago-efectivo h3 {
+    color: #024092;
+    margin: 0 0 15px;
+}
+
+.panel-pago-efectivo input {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.importes-rapidos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.importes-rapidos button {
+    background: #ffffff;
+    color: #024092;
+    border: 1px solid #024092;
+    border-radius: 8px;
+    padding: 10px 4px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.resumen-pago-efectivo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    background: #ffffff;
+    border-radius: 8px;
+}
+
+.resumen-pago-efectivo strong {
+    font-size: 28px;
+    color: #16803d;
+}
+
+#estadoPagoEfectivo {
+    font-size: 13px;
+    margin: 10px 0 0;
+}
+
+#estadoPagoEfectivo.insuficiente,
+#cambioVentas.insuficiente {
+    color: #b91c1c;
+}
+
+/* FORMULARIO DE PAGO QR */
+
+.panel-pago-qr {
+    margin-top: 16px;
+    margin-bottom: 16px;
+    padding: 16px;
+    background: #102541;
+    border: 1px solid #24558a;
+    border-radius: 12px;
+    color: #ffffff;
+}
+
+.panel-pago-qr[hidden] {
+    display: none;
+}
+
+.panel-pago-qr h3 {
+    margin: 0 0 16px;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.resumen-pago-qr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    margin-bottom: 16px;
+    background: #081b35;
+    border-radius: 8px;
+}
+
+.resumen-pago-qr strong {
+    color: #60a5fa;
+    font-size: 22px;
+}
+
+.panel-pago-qr label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.panel-pago-qr input:not([type="checkbox"]) {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-bottom: 16px;
+    background: #081b35;
+    border: 1px solid #24558a;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.panel-pago-qr input::placeholder {
+    color: #94a3b8;
+}
+
+.panel-pago-qr .verificacion-pago-qr {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #081b35;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.verificacion-pago-qr input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: #2563eb;
+}
+
+#estadoPagoQR {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #93c5fd;
+}
+
+#estadoPagoQR.correcto {
+    color: #4ade80;
+}
+
+#estadoPagoQR.incorrecto {
+    color: #f87171;
+}
+
+/* FIN FORMULARIO DE PAGO QR */
+
+#suscripcionMovil[data-bloqueada="1"]{border:2px solid #b52d36} main:has(#menuPrincipal[hidden]) #suscripcionMovil:not([data-bloqueada="1"]){display:none!important} #suscripcionMovil button{margin:6px 0} #susMensaje{color:#024092}
+
+#aviso[data-tipo="exito"] { color: #166534; }

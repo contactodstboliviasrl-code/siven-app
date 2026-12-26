@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#024092"><title>SIVEN® Móvil</title><link rel="stylesheet" href="./estilos.css?v=20261222-visual01"><link rel="stylesheet" href="./cajas-movil.css?v=20261218-cajas-01"><link rel="stylesheet" href="./reportes-movil.css?v=20261218-reportes-01"><link rel="stylesheet" href="./productos-movil.css?v=20261219-productos-01"><script type="module" src="./app.js?v=20261222-visual01"></script></head>
+<body><header><div><small>DST-BOLIVIA S.R.L.</small><strong>SIVEN® Móvil</strong></div><button id="salir" hidden>Cerrar sesión</button></header>
+<main>
+<section id="inicio" class="panel" hidden>
+<div class="logo-inicio">
+    <img src="./imagenes/logo-siven.png" alt="SIVEN®" class="logo-siven">
+</div>
+<span class="marca">CONTROL DE INVENTARIO</span>
+<h1>Tu inventario a mano</h1>
+<p>Ingresa con tu cuenta de SIVEN.</p>
+<form id="login"><label>Usuario<input name="usuario" autocomplete="username" autocapitalize="none" required maxlength="40"></label><label>Contraseña<input type="password" name="clave" autocomplete="current-password" required></label><button>Ingresar</button></form>
+<button class="secundario" id="demo">Ver demostración</button></section>
+<section id="suscripcionMovil" class="panel" hidden>
+  <span class="marca">SUSCRIPCIÓN SIVEN MÓVIL</span>
+  <h2 id="susEmpresa"></h2>
+  <p id="susEstado" role="status"></p>
+  <p id="susFecha"></p>
+  <button type="button" id="susActualizar" class="secundario">Actualizar estado</button>
+  <div id="susReportes" hidden>
+    <p id="susReporteEstado" role="status"></p>
+    <button type="button" id="susAbrirReporte">Reportar pago · Bs 50</button>
+    <form id="susForm" hidden>
+      <label>Medio de pago<select name="medio"><option>QR</option><option>Transferencia</option><option>Efectivo</option></select></label>
+      <label>Referencia del pago<input name="referencia" maxlength="120" autocomplete="off"></label>
+      <label>Fecha del pago<input name="fechaPago" type="date" required></label>
+      <label>Comprobante opcional (JPG, PNG o WEBP, máx. 8 MB)<input name="comprobante" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <button type="submit">Enviar para revisión</button>
+      <button type="button" id="susCancelar" class="secundario">Cancelar</button>
+    </form>
+    <p id="susMensaje" role="status"></p>
+  </div>
+</section>
+<!-- MENU PRINCIPAL SIVEN MOVIL -->
+<section id="menuPrincipal" class="panel" hidden>
+  <div class="logo-inicio">
+    <img src="./imagenes/logo-siven.png" alt="SIVEN®" class="logo-siven">
+  </div>
+  <span class="marca">SIVEN® MÓVIL</span>
+  <h1>Bienvenido a SIVEN®</h1>
+  <p>Selecciona el módulo que deseas utilizar.</p>
+  <div class="menu-modulos">
+    <button type="button" id="abrirProductos" class="modulo-menu" disabled>
+      <span>🗂️</span><strong>PRODUCTOS</strong><small>Registrar y modificar</small>
+    </button>
+    <button type="button" id="abrirInventario" class="modulo-menu">
+      <span>📦</span><strong>INVENTARIO</strong><small>Consultar existencias</small>
+    </button>
+    <button type="button" id="abrirVentas" class="modulo-menu">
+      <span>🛒</span><strong>VENTAS</strong><small>Registrar ventas</small>
+    </button>
+    <button type="button" id="abrirCajas" class="modulo-menu">
+      <span>💳</span><strong>CAJAS</strong><small>Control de turnos</small>
+    </button>
+    <button type="button" id="abrirReportes" class="modulo-menu" disabled>
+      <span>📊</span><strong>REPORTES</strong><small>Consultar indicadores</small>
+    </button>
+  </div>
+  <p class="pie-menu">Desarrollado por DST-Bolivia S.R.L.</p>
+</section>
+<!-- FIN MENU PRINCIPAL -->
+<section id="inventario" hidden><div class="panel"><button type="button" id="volverMenu" class="secundario">
+    ← Volver al menú principal
+</button><span class="marca" id="modo"></span><h1>Consultar inventario</h1><label>Sucursal<select id="sucursal"></select></label><label>Buscar por nombre o código<input type="search" id="buscar" placeholder="Ej.: 1001 o arroz"></label>
+<button type="button" id="escanear" class="secundario">
+Escanear código de barras
+</button>
+<div id="lector" hidden>
+<video id="camara" autoplay playsinline muted></video>
+<button type="button" id="cancelarEscaneo">Cancelar escaneo</button>
+</div>
+<div class="filtros"><label><input type="checkbox" id="bajo"> Solo stock bajo</label><button class="secundario" id="actualizar">Actualizar</button></div></div><p id="resumen" aria-live="polite"></p><ul id="lista"></ul><button id="mas" hidden>Mostrar más</button></section>
+<!-- INICIO MODULO DE VENTAS -->
+<section id="ventas" hidden>
+  <div class="panel">
+    <button type="button" id="volverMenuVentas" class="secundario">← Volver al menú principal</button>
+    <span class="marca">VENTAS DE SIVEN</span>
+    <h1>Nueva venta</h1>
+    <label>Sucursal<select id="sucursalVentas"></select></label>
+    <label>Caja de venta
+      <select id="cajaVentas" disabled><option value="">Seleccione una caja</option></select>
+    </label>
+<div id="estadoCajaVentas" class="estado-caja-ventas" role="status" aria-live="polite">Pendiente de consultar cajas abiertas.</div>
+    <label>Buscar producto<input type="search" id="buscarVentas" placeholder="Nombre o código de barras"></label>
+    <button type="button" id="escanearVentas" class="secundario">Escanear código de barras</button>
+    <div id="resultadosVentas"></div>
+  </div>
+  <div class="panel carrito-ventas">
+    <h2>Carrito de venta</h2>
+    <div id="carritoVentas"><p>No hay productos agregados.</p></div>
+    <div class="total-ventas"><strong>TOTAL</strong><strong id="totalVentas">Bs 0,00</strong></div>
+    <h3>Método de pago</h3>
+    <div class="metodos-pago">
+      <button type="button" id="pagoEfectivo" class="secundario" disabled>💵 Efectivo</button>
+      <button type="button" id="pagoQR" class="secundario" disabled>📱 Pago QR</button>
+    </div>
+<!-- FORMULARIO DE PAGO EN EFECTIVO -->
+<div id="panelPagoEfectivo" class="panel-pago-efectivo" hidden>
+    <h3>Pago en efectivo</h3>
+    <label for="importeRecibidoVentas">Importe recibido (Bs)</label>
+    <input type="number" id="importeRecibidoVentas" min="0" step="0.01" inputmode="decimal" placeholder="0,00" autocomplete="off">
+    <div class="importes-rapidos">
+        <button type="button" data-importe="10">Bs 10</button>
+        <button type="button" data-importe="20">Bs 20</button>
+        <button type="button" data-importe="50">Bs 50</button>
+        <button type="button" data-importe="100">Bs 100</button>
+        <button type="button" data-importe="200">Bs 200</button>
+        <button type="button" id="pagoExactoVentas">Exacto</button>
+    </div>
+    <div class="resumen-pago-efectivo"><span id="etiquetaCambioVentas">Cambio a entregar</span><strong id="cambioVentas">Bs 0,00</strong></div>
+    <p id="estadoPagoEfectivo" role="status"></p>
+</div>
+<!-- FORMULARIO DE PAGO QR -->
+<div id="panelPagoQR" class="panel-pago-qr" hidden>
+    <h3>Pago mediante QR</h3>
+    <div class="resumen-pago-qr"><span>Total a cobrar</span><strong id="totalPagoQR">Bs 0,00</strong></div>
+    <label for="referenciaQRVentas">Referencia de la transacción</label>
+    <input type="text" id="referenciaQRVentas" placeholder="Número de operación bancaria" autocomplete="off">
+    <label for="importeQRVentas">Importe recibido mediante QR</label>
+    <input type="number" id="importeQRVentas" placeholder="0,00" min="0" step="0.01" inputmode="decimal">
+    <label class="verificacion-pago-qr"><input type="checkbox" id="verificarPagoQRVentas"> Confirmo que verifiqué el abono en la cuenta bancaria.</label>
+    <p id="estadoPagoQR" role="status"></p>
+</div>
+    <button type="button" id="confirmarVenta" disabled>CONFIRMAR VENTA</button>
+  </div>
+</section>
+<!-- FIN MODULO DE VENTAS -->
+<!-- MODULO CAJAS -->
+<section id="cajasMovil" hidden>
+  <div class="panel">
+    <button type="button" id="volverMenuCajas" class="secundario">← Volver al menú principal</button>
+    <span class="marca">CAJAS DE SIVEN</span>
+    <h1>Control de cajas</h1>
+    <label>Sucursal<select id="sucursalCajas"></select></label>
+    <div class="cj-acciones"><button type="button" id="actualizarCajas" class="secundario">Actualizar</button><button type="button" id="verHistorialCajas" class="secundario" aria-expanded="false">Historial</button></div>
+    <p id="avisoCajas" class="cj-aviso" role="status" aria-live="polite"></p>
+    <div id="pendienteCajas" class="cj-pendiente" hidden>
+      <strong>Operación pendiente</strong><p id="detallePendienteCajas"></p>
+      <button type="button" id="reintentarCajas">Reintentar confirmación</button>
+    </div>
+    <h2>Cajas de la sucursal</h2>
+    <div id="listaCajas" class="cj-lista" aria-label="Selección de caja"></div>
+  </div>
+  <div id="panelCajaDetalle" class="panel" hidden>
+    <div class="cj-cabecera"><h2 id="tituloCajaDetalle"></h2><span id="estadoCajaDetalle" class="cj-estado"></span></div>
+    <p id="responsableCajaDetalle" class="cj-muted"></p>
+    <div id="resumenCajaDetalle" hidden>
+      <div class="cj-efectivo"><span>Efectivo esperado en caja</span><strong id="efectivoEsperadoCajas">Bs 0,00</strong></div>
+      <div class="cj-metricas">
+        <div><span>Saldo inicial</span><strong id="saldoInicialResumenCaja"></strong></div>
+        <div><span>Ventas en efectivo</span><strong id="ventasEfectivoCaja"></strong></div>
+        <div><span>Ventas QR</span><strong id="ventasQRCaja"></strong></div>
+        <div><span>Ventas con tarjeta</span><strong id="ventasTarjetaCaja"></strong></div>
+        <div><span>Total vendido</span><strong id="totalVendidoCaja"></strong></div>
+        <div><span>Cantidad de ventas</span><strong id="cantidadVentasCaja"></strong></div>
+      </div>
+      <button type="button" id="mostrarArqueoCaja">Realizar arqueo y cierre</button>
+    </div>
+    <form id="formAbrirCaja" hidden>
+      <label>Saldo inicial en efectivo (Bs)<input id="saldoInicialCaja" type="number" min="0" step="0.01" inputmode="decimal" required placeholder="0,00"></label>
+      <button type="submit" id="confirmarAbrirCaja">Abrir caja</button>
+    </form>
+    <form id="formCerrarCaja" class="cj-arqueo" hidden>
+      <h3>Arqueo de caja</h3>
+      <p>Cuenta físicamente el efectivo disponible. No incluyas pagos QR ni tarjeta.</p>
+      <label>Efectivo contado (Bs)<input id="efectivoContadoCaja" type="number" min="0" step="0.01" inputmode="decimal" required placeholder="0,00"></label>
+      <div class="cj-diferencia"><span id="etiquetaDiferenciaCaja">Diferencia</span><strong id="diferenciaCaja">—</strong></div>
+      <div class="cj-acciones"><button type="button" class="secundario" id="cancelarArqueoCaja">Cancelar</button><button type="submit" id="confirmarCerrarCaja" disabled>Confirmar cierre</button></div>
+    </form>
+  </div>
+  <div id="panelHistorialCajas" class="panel" hidden>
+    <h2>Historial de cajas</h2>
+    <div id="listaHistorialCajas"></div>
+    <button type="button" class="secundario" id="masHistorialCajas" hidden>Mostrar más turnos</button>
+  </div>
+</section>
+<!-- MODULO REPORTES -->
+<section id="reportesMovil" hidden>
+  <div class="panel rp-controles">
+    <button type="button" id="volverMenuReportes" class="secundario">← Volver al menú principal</button>
+    <span class="marca">REPORTES DE SIVEN</span>
+    <h1>Reportes de gestión</h1>
+    <label>Sucursal<select id="sucursalReportes"></select></label>
+    <div id="tabsReportes" class="rp-tabs" role="group" aria-label="Tipo de reporte">
+      <button type="button" data-reporte="resumen" aria-pressed="true">Resumen general</button>
+      <button type="button" data-reporte="ventas" aria-pressed="false">Ventas</button>
+      <button type="button" data-reporte="cajas" aria-pressed="false">Cajas</button>
+      <button type="button" data-reporte="inventario" aria-pressed="false">Inventario</button>
+    </div>
+    <form id="filtrosReportes">
+      <div id="fechasReportes">
+        <div class="rp-fechas">
+          <label>Desde<input type="date" id="desdeReportes" required></label>
+          <label>Hasta<input type="date" id="hastaReportes" required></label>
+        </div>
+        <div class="rp-atajos">
+          <button type="button" class="secundario" id="hoyReportes">Hoy</button>
+          <button type="button" class="secundario" id="mesReportes">Este mes</button>
+        </div>
+        <p class="rp-nota">Fechas de Bolivia (hora local).</p>
+      </div>
+      <div id="filtroPagoReportes" hidden>
+        <label>Medio de pago<select id="medioPagoReportes"><option value="todos">Todos los medios</option><option value="Efectivo">Efectivo</option><option value="QR">QR</option><option value="Tarjeta">Tarjeta</option></select></label>
+      </div>
+      <div id="filtroStockReportes" hidden>
+        <label>Existencias<select id="estadoStockReportes"><option value="todos">Todos los activos</option><option value="bajo">Stock bajo</option><option value="agotado">Agotados</option></select></label>
+      </div>
+      <button type="submit" id="consultarReportes">Consultar reporte</button>
+    </form>
+    <p id="avisoReportes" class="rp-aviso" role="status" aria-live="polite"></p>
+  </div>
+  <div id="resultadoReportes" hidden></div>
+  <button type="button" id="masReportes" class="secundario" hidden>Mostrar más</button>
+</section>
+<!-- MODULO PRODUCTOS: versión 20261219-productos-01 -->
+<section id="productosMovil" hidden>
+  <div class="panel pd-cabecera">
+    <button type="button" id="volverMenuProductos" class="secundario">← Volver al menú principal</button>
+    <span class="marca">PRODUCTOS DE SIVEN</span>
+    <h1>Administrar productos</h1>
+    <label>Sucursal<select id="sucursalProductos"></select></label>
+    <div class="pd-acciones">
+      <button type="button" id="nuevoProducto">+ Nuevo producto</button>
+      <button type="button" class="secundario" id="actualizarProductos">Actualizar</button>
+    </div>
+    <label>Buscar por nombre o código<input type="search" id="buscarProductos" placeholder="Nombre o código de barras"></label>
+    <button type="button" class="secundario" id="escanearBuscarProducto">Escanear código de barras</button>
+    <div id="lectorProductos" hidden>
+      <video id="camaraProductos" autoplay playsinline muted></video>
+      <button type="button" class="secundario" id="cancelarLectorProductos">Cancelar escaneo</button>
+    </div>
+    <p id="avisoProductos" class="pd-aviso" role="status" aria-live="polite"></p>
+  </div>
+  <div class="panel pd-pendiente" id="pendienteProducto" hidden>
+    <h2>Operación pendiente de confirmar</h2>
+    <p id="detallePendienteProducto"></p>
+    <p class="pd-nota">No registres otra operación para reemplazarla. Reintentar utiliza el mismo identificador.</p>
+    <button type="button" id="reintentarProducto">Verificar y reintentar</button>
+  </div>
+  <div class="panel" id="editorProducto" hidden>
+    <h2 id="tituloEditorProducto">Registrar producto</h2>
+    <form id="formProducto">
+      <div class="pd-foto">
+        <img id="vistaFotoProducto" alt="Fotografía del producto" hidden>
+        <div id="sinFotoProducto">Sin fotografía</div>
+        <label>Elegir fotografía<input type="file" id="fotoProducto" accept="image/*"></label>
+        <label>Tomar fotografía<input type="file" id="fotoCamaraProducto" accept="image/*" capture="environment"></label>
+        <button type="button" class="secundario" id="quitarFotoProducto">Quitar fotografía</button>
+      </div>
+      <label>Nombre del producto<input id="nombreProducto" required maxlength="120" autocomplete="off"></label>
+      <label>Código de barras o interno<input id="codigoProducto" maxlength="60" autocomplete="off" autocapitalize="none"></label>
+      <div class="pd-acciones">
+        <button type="button" class="secundario" id="escanearCodigoProducto">Escanear código</button>
+        <button type="button" class="secundario" id="generarCodigoProducto">Generar código</button>
+      </div>
+      <label>Categoría<input id="categoriaProducto" maxlength="80" autocomplete="off" list="categoriasProductos" placeholder="Ej.: Abarrotes"></label>
+      <datalist id="categoriasProductos"></datalist>
+      <label>Unidad de medida<select id="unidadProducto"><option>Unidad</option><option>Kilogramo</option></select></label>
+      <div id="precioAnteriorProducto" class="pd-precio" hidden></div>
+      <div class="pd-dos">
+        <label>Precio de compra (Bs)<input id="costoProducto" inputmode="decimal" type="number" min="0" step="0.01" required></label>
+        <label>Precio de venta (Bs)<input id="precioProducto" inputmode="decimal" type="number" min="0.01" step="0.01" required></label>
+      </div>
+      <div id="margenProducto" class="pd-margen" aria-live="polite"></div>
+      <label>Stock mínimo<input id="minimoProducto" inputmode="decimal" type="number" min="0" step="1" required></label>
+      <p class="pd-nota" id="notaStockProducto">El stock se registra mediante ingresos de mercadería después de guardar el producto.</p>
+      <div class="pd-acciones">
+        <button type="submit" id="guardarProducto">Guardar producto</button>
+        <button type="button" class="secundario" id="cancelarProducto">Cancelar</button>
+      </div>
+    </form>
+  </div>
+  <div class="panel" id="fichaProducto" hidden>
+    <h2 id="nombreFichaProducto"></h2>
+    <div id="datosFichaProducto"></div>
+    <div class="pd-acciones">
+      <button type="button" id="editarProducto">Modificar datos y precio</button>
+      <button type="button" id="abrirIngresoProducto" class="secundario">Ingresar mercadería</button>
+    </div>
+    <details class="pd-historial"><summary>Historial de cambios</summary><div id="historialProducto"></div></details>
+    <form id="formIngresoProducto" hidden>
+      <h3>Ingreso de mercadería</h3>
+      <p id="saldoIngresoProducto"></p>
+      <label>Cantidad a ingresar<input type="number" id="cantidadIngresoProducto" min="1" step="1" inputmode="decimal" required></label>
+      <label>Referencia o motivo<input id="motivoIngresoProducto" maxlength="240" required placeholder="Ej.: Stock inicial o reposición"></label>
+      <div class="pd-acciones">
+        <button type="submit" id="guardarIngresoProducto">Registrar ingreso</button>
+        <button type="button" class="secundario" id="cancelarIngresoProducto">Cancelar</button>
+      </div>
+    </form>
+    <button type="button" class="secundario" id="cerrarFichaProducto">Volver al listado</button>
+  </div>
+  <div class="panel" id="listadoProductos">
+    <h2 id="tituloListadoProductos">Catálogo</h2>
+    <div id="listaProductos"></div>
+    <button type="button" class="secundario" id="masProductos" hidden>Mostrar más</button>
+  </div>
+</section>
+<p id="aviso" role="status" aria-live="polite"></p>
+</main></body></html>

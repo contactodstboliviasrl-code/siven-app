@@ -1,0 +1,38 @@
+/* Exclusivo del módulo REPORTES; mantiene estilos de Inventario, Ventas y Cajas. */
+#reportesMovil[hidden], #reportesMovil [hidden] {display:none!important}
+#reportesMovil {color:#13263d}
+#reportesMovil .panel {margin-bottom:1rem}
+#reportesMovil .rp-controles > .marca {display:block;margin-top:.8rem}
+#reportesMovil h2 {font-size:1.15rem;margin:0 0 .8rem}
+#reportesMovil .rp-tabs,#reportesMovil .rp-fechas,#reportesMovil .rp-atajos,#reportesMovil .rp-metricas {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+#reportesMovil .rp-tabs {margin:.9rem 0}
+#reportesMovil .rp-tabs button {width:100%;margin:0;padding:.75rem .4rem;min-height:48px;background:#edf3fa;color:#024092;border:1px solid #cbd9e8;border-radius:10px;box-shadow:none;font-size:.85rem}
+#reportesMovil .rp-tabs button[aria-pressed=true] {background:#024092;color:white;border-color:#024092}
+#reportesMovil .rp-fechas label {min-width:0;font-size:.85rem}
+#reportesMovil .rp-fechas input {min-width:0;width:100%;box-sizing:border-box;font-size:.85rem;padding:.65rem .35rem}
+#reportesMovil .rp-atajos button {width:100%;margin:0}
+#reportesMovil #consultarReportes {width:100%;margin:.6rem 0 0}
+#reportesMovil .rp-nota,#reportesMovil .rp-aviso {font-size:.82rem;line-height:1.45;color:#51647a;margin:.65rem 0;overflow-wrap:anywhere}
+#reportesMovil .rp-aviso:empty {display:none}
+#reportesMovil .rp-aviso[data-tipo=error] {color:#a12b28}
+#reportesMovil .rp-aviso[data-tipo=ok] {color:#087044}
+#reportesMovil .rp-principal {background:#024092;color:#fff;padding:1rem;border-radius:12px;display:flex;flex-direction:column;gap:.35rem;margin-bottom:.7rem}
+#reportesMovil .rp-principal span {font-size:.83rem;color:#e1efff}
+#reportesMovil .rp-principal strong {font-size:1.7rem;color:#fff;overflow-wrap:anywhere}
+#reportesMovil .rp-metricas>div {min-width:0;border-radius:10px;background:#edf3fa;padding:.75rem .6rem;display:flex;flex-direction:column;gap:.3rem}
+#reportesMovil .rp-metricas span {font-size:.75rem;color:#51647a}
+#reportesMovil .rp-metricas strong {font-size:1rem;color:#024092;overflow-wrap:anywhere}
+#reportesMovil .rp-barra {height:12px;display:flex;border-radius:8px;overflow:hidden;background:#dce7f3;margin-top:.85rem}
+#reportesMovil .rp-fila {border-bottom:1px solid #d9e4ee;padding:.8rem 0}
+#reportesMovil .rp-fila summary {cursor:pointer;color:#024092;font-weight:700;font-size:.85rem;overflow-wrap:anywhere}
+#reportesMovil .rp-detalle {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem .5rem;font-size:.82rem;line-height:1.35}
+#reportesMovil .rp-detalle dt {overflow-wrap:anywhere}
+#reportesMovil .rp-detalle dd {margin:0;text-align:right;font-weight:700;color:#024092}
+#reportesMovil .rp-stock {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:.6rem;padding:.75rem 0;border-bottom:1px solid #d9e4ee;font-size:.85rem}
+#reportesMovil .rp-stock>div {display:flex;flex-direction:column;gap:.3rem;overflow-wrap:anywhere}
+#reportesMovil .rp-stock>div:last-child {text-align:right}
+#reportesMovil .rp-stock small {color:#51647a;font-size:.75rem}
+#reportesMovil .rp-stock .rp-agotado {color:#a12b28;font-weight:700}
+#reportesMovil .rp-stock .rp-bajo {color:#986018;font-weight:700}
+#reportesMovil .rp-stock .rp-disponible {color:#087044}
+#reportesMovil #masReportes {width:100%}
