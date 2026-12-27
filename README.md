@@ -5,7 +5,7 @@ Aplicación móvil Android desarrollada por DST-Bolivia S.R.L.
 ## Información técnica
 
 - Identificador: com.dstbolivia.siven
-- Versión Android: 1.0.2-piloto
+- Versión Android: 1.0.2
 - Capacitor: 8.6.3
 - Tecnologías: HTML, CSS, JavaScript y Android
 - Servidor: https://siven.darckem.dev/movil/
