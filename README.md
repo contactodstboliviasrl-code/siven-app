@@ -2,7 +2,7 @@
 
 Aplicación móvil Android desarrollada por **DST-Bolivia S.R.L.**
 
-[![Último Release](https://img.shields.io/github/v/release/contactodstboliviasrl-code/siven-app?label=release)](https://github.com/contactodstboliviasrl-code/siven-app/releases/latest)
+[![Último Release](https://badgen.net/github/release/contactodstboliviasrl-code/siven-app)](https://github.com/contactodstboliviasrl-code/siven-app/releases/latest)
 
 ## Descarga
 
